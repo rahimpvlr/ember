@@ -12,11 +12,7 @@ You will need the following things properly installed on your computer.
 
 ## Setup Instructions
 
-1. Clone or extract this repository and change into the directory:
-   ```bash
-   cd book-tracker
-   ```
-2. Install the necessary dependencies:
+1. Install the necessary dependencies:
    ```bash
    npm install
    ```
