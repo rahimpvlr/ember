@@ -1,0 +1,10 @@
+<div class="book-item {{if @book.isRead 'read' 'unread'}}">
+  <div>
+    <strong>{{@book.title}}</strong> by {{@book.author}}
+    <span class="status">{{if @book.isRead "Read" "Unread"}}</span>
+  </div>
+  
+  <button type="button" {{on "click" this.onToggleClick}}>
+    {{if @book.isRead "Mark as unread" "Mark as read"}}
+  </button>
+</div>

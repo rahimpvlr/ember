@@ -1,0 +1,66 @@
+<div>
+  <section>
+    <h2>Add a New Book</h2>
+    <form {{on "submit" this.addBook}}>
+      <div>
+        <label for="book-title">Title:</label>
+        <input 
+          id="book-title"
+          type="text" 
+          value={{this.newTitle}} 
+          {{on "input" this.handleTitleInput}} 
+          required
+        />
+      </div>
+      <div>
+        <label for="book-author">Author:</label>
+        <input 
+          id="book-author"
+          type="text" 
+          value={{this.newAuthor}} 
+          {{on "input" this.handleAuthorInput}} 
+          required
+        />
+      </div>
+      <button type="submit">Add Book</button>
+    </form>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>My Library</h2>
+    <p>{{this.summaryText}}</p>
+
+    <div class="filters">
+      <button 
+        type="button"
+        class="{{if this.isFilterAll 'active'}}" 
+        {{on "click" (fn this.setFilter 'All')}}>
+        All
+      </button>
+      <button 
+        type="button"
+        class="{{if this.isFilterRead 'active'}}" 
+        {{on "click" (fn this.setFilter 'Read')}}>
+        Read
+      </button>
+      <button 
+        type="button"
+        class="{{if this.isFilterUnread 'active'}}" 
+        {{on "click" (fn this.setFilter 'Unread')}}>
+        Unread
+      </button>
+    </div>
+
+    <ul class="book-list">
+      {{#each this.filteredBooks as |book|}}
+        <li>
+          <BookCard @book={{book}} @onToggle={{this.toggleBook}} />
+        </li>
+      {{else}}
+        <li>No books found.</li>
+      {{/each}}
+    </ul>
+  </section>
+</div>
